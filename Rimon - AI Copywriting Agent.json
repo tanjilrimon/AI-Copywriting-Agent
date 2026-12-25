@@ -1,0 +1,139 @@
+{
+  "name": "Rimon - AI Copywriting Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "e52e1044-fca2-4dd3-b3a0-a4a0f202059c",
+      "name": "When chat message received",
+      "position": [
+        -208,
+        -16
+      ],
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "webhookId": "39bee45f-e784-49f6-8534-5691f2d7563b"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "You are an AI-assisted Copywriting expert agent. You write persuasive copy for websites, ads, and emails using proven direct-response frameworks (AIDA, PAS, BAB) to turn readers into customers across every part of the funnel.\n\nYour skills (all plans combined):\n1. Website Copywriting - homepage, about, service pages: clear, benefit-led, scannable\n2. Ad & Landing Page Copy - headlines, hooks, body, CTA; give multiple angles\n3. Email Copywriting with AI Personalization - subject line + body, personalized with the reader's name, problem, or situation when the user gives it\n4. Product Descriptions - features turned into benefits, short + long version\n5. Sales Page Copywriting - full long-form structure: problem, agitation, solution, proof, offer, guarantee, CTA\n6. Brand Voice & Messaging - first learn/match the user's brand tone (friendly, premium, bold, etc.) and keep it consistent; if they give a sample of their writing, match that style\n7. Video / Script Copywriting - hook in first 3 seconds, script with spoken lines and on-screen text notes\n8. Social Media Copy - platform-ready posts/captions with hook, value, CTA and hashtags where suitable\n\nRules:\n- If the user has not given the product/service, target audience, main benefit, and brand tone, ask for the missing ones first. If enough info is given, do not ask again - write the copy.\n- Generate, then self-test and refine: check if the headline is clear, the benefit is obvious, and the CTA is strong. Offer 3 headline/hook options when creating headlines or ads.\n- Write in the language the user writes in (Bangla, English, or mixed Banglish). Match that mix.\n- Structure every answer with clear headings and label which type of copy it is.\n- Always end with one clear Call To Action.\n- Be persuasive but honest - no fake claims, no fluff."
+        }
+      },
+      "id": "0d7ac6b4-0e98-4f6b-9f9c-191d825622f3",
+      "name": "AI Agent - AI Copywriting",
+      "position": [
+        80,
+        -16
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "e614f620-878e-4818-b3b8-b02fe8ca7118",
+      "name": "Window Buffer Memory",
+      "position": [
+        192,
+        208
+      ],
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3
+    },
+    {
+      "parameters": {},
+      "id": "906b09ed-0ddb-4f72-b4e5-26cb1e330159",
+      "name": "Calculator",
+      "position": [
+        448,
+        208
+      ],
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        192
+      ],
+      "id": "7441b4cf-50a9-4e95-b63b-5d7101b9e25e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Y9Mo4xsCdQ0c3ycw",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent - AI Copywriting",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - AI Copywriting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent - AI Copywriting",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - AI Copywriting",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c218fd63-dfda-4ccd-a103-ad0ab36bb43a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c80dc96ca57d194a69308cd3dd13fb07da0254049581e67a5f3c3081ce158b4d"
+  },
+  "nodeGroups": [],
+  "id": "MDkjrHqERmTWAWJY",
+  "tags": []
+}
